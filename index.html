@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusFind — GCETTS Lost &amp; Found</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Split-Screen GCETTS Student Login Page -->
+  <div id="loginScreen" class="split-login-overlay">
+    <div class="split-login-card">
+      <!-- Left Column: Form -->
+      <div class="split-login-left">
+        <div class="login-brand">
+          <div class="brand-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </div>
+          <div>
+            <h2>CampusFind <span class="college-tag">GCETTS</span></h2>
+            <p>Student Verification Portal</p>
+          </div>
+        </div>
+
+        <form id="studentLoginForm" class="split-form">
+          <div class="icon-input-group">
+            <span class="input-icon">👤</span>
+            <input type="text" id="stuName" placeholder="Full Name (e.g., Trisha Roy)" required />
+          </div>
+
+          <div class="icon-input-group">
+            <span class="input-icon">🪪</span>
+            <input type="text" id="stuReg" placeholder="Registration Number (e.g., 23110010045)" required />
+          </div>
+
+          <div class="icon-input-group">
+            <span class="input-icon">✉️</span>
+            <input type="email" id="stuEmail" placeholder="College Email (e.g., trisha@gcetts.ac.in)" required />
+          </div>
+
+          <div class="form-row">
+            <div class="icon-input-group">
+              <span class="input-icon">🎓</span>
+              <select id="stuDept" required>
+                <option value="" disabled selected>Department</option>
+                <option value="CSE 1st Yr">CSE 1st Yr</option>
+                <option value="CSE 2nd Yr">CSE 2nd Yr</option>
+                <option value="CSE 3rd Yr">CSE 3rd Yr</option>
+                <option value="CSE 4th Yr">CSE 4th Yr</option>
+                <option value="IT 1st Yr">IT 1st Yr</option>
+                <option value="IT 2nd Yr">IT 2nd Yr</option>
+                <option value="IT 3rd Yr">IT 3rd Yr</option>
+                <option value="IT 4th Yr">IT 4th Yr</option>
+                <option value="TT 1st Yr">TT 1st Yr</option>
+                <option value="TT 2nd Yr">TT 2nd Yr</option>
+                <option value="TT 3rd Yr">TT 3rd Yr</option>
+                <option value="TT 4th Yr">TT 4th Yr</option>
+                <option value="APM 2nd Yr">APM 2nd Yr</option>
+                <option value="APM 3rd Yr">APM 3rd Yr</option>
+              </select>
+            </div>
+
+            <div class="icon-input-group">
+              <span class="input-icon">📞</span>
+              <input type="tel" id="stuPhone" placeholder="Phone Number" pattern="[0-9]{10}" maxlength="10" title="Enter 10-digit mobile number" required />
+            </div>
+          </div>
+
+          <div class="login-action-row">
+            <label class="remember-label">
+              <input type="checkbox" checked /> Keep me verified
+            </label>
+            <button type="submit" class="btn btn-primary split-login-btn">
+              LOGIN →
+            </button>
+          </div>
+
+          <div class="login-divider">
+            <span>GCETTS SAFETY &amp; ACCOUNTABILITY</span>
+          </div>
+
+          <div class="safety-badges">
+            <div class="safety-pill">🛡️ Registration-Locked Posts</div>
+            <div class="safety-pill">🔒 Only Poster Can Edit or Delete</div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Right Column: Visual Showcase -->
+      <div class="split-login-right">
+        <div class="visual-overlay-content">
+          <span class="campus-badge">GCETTS Serampore</span>
+          <h3>Lost something on campus?<br />Recover it safely.</h3>
+          <p>
+            Every listing is linked to a verified student registration number—preventing spam, fake posts, and misuse.
+          </p>
+          <div class="visual-stats">
+            <div>
+              <strong>100%</strong>
+              <span>Student Verified</span>
+            </div>
+            <div>
+              <strong>Zero</strong>
+              <span>Anonymous Spam</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#" class="brand">
+        <div class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>CampusFind <span class="college-tag">GCETTS</span></h1>
+          <p>Lost &amp; Found Portal</p>
+        </div>
+      </a>
+
+      <div class="nav-actions">
+        <button id="openPostModalBtn" class="btn btn-primary">+ Post Item</button>
+        <div class="user-pill">
+          <span class="user-avatar">T</span>
+          <span class="user-name">Student</span>
+        </div>
+        <button id="logoutBtn" class="btn btn-ghost">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container main-content">
+    <section class="search-panel">
+      <div class="search-bar-wrapper">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Try: 'I lost my blue backpack near the canteen yesterday'..." />
+        <button id="searchBtn" class="btn btn-search">Search</button>
+      </div>
+
+      <div class="filter-row">
+        <div class="filter-controls">
+          <span class="filter-label">Filter:</span>
+          <select id="statusFilter" class="filter-select">
+            <option value="ALL">All Items</option>
+            <option value="FOUND">Found Only</option>
+            <option value="LOST">Lost Only</option>
+          </select>
+
+          <select id="categoryFilter" class="filter-select">
+            <option value="ALL">All Categories</option>
+            <option value="Accessories">Accessories</option>
+            <option value="Electronics">Electronics</option>
+            <option value="ID & Cards">ID &amp; Cards</option>
+            <option value="Books & Notes">Books &amp; Notes</option>
+            <option value="Bags">Bags</option>
+          </select>
+        </div>
+
+        <span id="resultsCount" class="results-count">Showing 6 campus items</span>
+      </div>
+    </section>
+
+    <section id="itemsGrid" class="items-grid"></section>
+  </main>
+
+  <!-- Post New Item Modal -->
+  <div id="postModal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Post Lost or Found Item</h2>
+        <button class="close-btn" data-close="postModal">&times;</button>
+      </div>
+
+      <form id="postItemForm" class="modal-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="itemStatus">Type</label>
+            <select id="itemStatus" required>
+              <option value="FOUND">Found Item</option>
+              <option value="LOST">Lost Item</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="itemCategory">Category</label>
+            <select id="itemCategory" required>
+              <option value="Accessories">Accessories</option>
+              <option value="Electronics">Electronics</option>
+              <option value="ID & Cards">ID &amp; Cards</option>
+              <option value="Books & Notes">Books &amp; Notes</option>
+              <option value="Bags">Bags</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="itemTitle">Item Name</label>
+          <input type="text" id="itemTitle" placeholder="e.g., Blue Water Bottle" required />
+        </div>
+
+        <div class="form-group">
+          <label for="itemDesc">Description</label>
+          <textarea id="itemDesc" rows="2" placeholder="Where was it seen? Any distinct marks?" required></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="itemLocation">GCETTS Location</label>
+            <select id="itemLocation" required>
+              <option value="Near GCETTS Canteen">Near GCETTS Canteen</option>
+              <option value="Textile Dept. Building">Textile Dept. Building</option>
+              <option value="Main Academic Block">Main Academic Block</option>
+              <option value="Central Library">Central Library</option>
+              <option value="CSE / IT Lab">CSE / IT Lab</option>
+              <option value="College Main Gate">College Main Gate</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="itemContact">Posted By (Verified)</label>
+            <input type="text" id="itemContact" readonly required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="itemImage">Image URL (Optional)</label>
+          <input type="url" id="itemImage" placeholder="https://example.com/photo.jpg" />
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close="postModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Publish Item</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- View / Edit Details Modal -->
+  <div id="detailsModal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="detailTitle">Item Details</h2>
+        <button class="close-btn" data-close="detailsModal">&times;</button>
+      </div>
+      <div id="detailBody" class="details-body"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      CampusFind • Government College of Engineering &amp; Textile Technology, Serampore (GCETTS)
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
